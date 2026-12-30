@@ -77,4 +77,4 @@ docs/adr/  .tflint.hcl  .checkov.yaml  .gitignore  README.md
 5. Phase 2: internal ACA env + app, private DNS, scale to zero, test from VM
 
 ## Progress log
-- Current stage: 1 (not started)
+- Current stage: 1 (currently in remote state)
