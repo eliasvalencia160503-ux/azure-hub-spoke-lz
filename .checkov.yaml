@@ -2,3 +2,22 @@ framework:
   - terraform
   - github_actions
   - secrets
+
+skip-check:
+  # Laptop and Github's runners connect over the internet. Entra ID sign-in is required
+  - CKV_AZURE_59
+
+  # Storage account is not connected to a private endpoint since it costs money monthly and Github's runners couldn't use it.
+  - CKV2_AZURE_33
+
+  # Currently using LRS since multi region copies cost more. Versioning and soft delete should be enough for lab's purpose.
+  - CKV_AZURE_206
+
+  # Not using CMK for the purpose of this lab since Key Vault increases the cost. Azure already encrypts the data with its own keys.
+  - CKV2_AZURE_1
+
+  # Not using queues.
+  - CKV_AZURE_33
+
+  # Currently not using Log Analytics. Will revisit this in Stage 3.
+  - CKV2_AZURE_21
